@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Missão Reconquistar a Samilly ❤️</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ff6b9f">
+<style>
+:root{--rosa:#ff4f8b;--rosa2:#ff7eb3}
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{
+background:
+radial-gradient(circle at 20% 20%, #ff9ac4 0%, transparent 30%),
+radial-gradient(circle at 80% 30%, #ffd1e3 0%, transparent 35%),
+radial-gradient(circle at 50% 80%, #ff6b9f 0%, transparent 40%),
+linear-gradient(135deg,#ff6b9f,#ff8ec5);
+min-height:100vh;color:#fff;overflow-x:hidden;
+padding-bottom:60px;
+}
+.hero{text-align:center;padding:50px 20px 20px}
+.foto{width:230px;height:230px;border-radius:50%;object-fit:cover;border:8px solid rgba(255,255,255,.6);
+box-shadow:0 20px 60px rgba(255,255,255,.4);animation:flutuar 4s ease-in-out infinite}
+@keyframes flutuar{50%{transform:translateY(-10px)}}
+.card{width:92%;max-width:850px;margin:20px auto;padding:28px;border-radius:32px;background:rgba(255,255,255,.12);
+backdrop-filter:blur(30px);border:1px solid rgba(255,255,255,.25)}
+h1{margin-top:20px}
+.subtitle{margin-top:10px}
+.btn,.btn2{border:none;border-radius:999px;padding:14px 25px;font-weight:bold;cursor:pointer}
+.btn{background:#fff;color:var(--rosa)}
+.btn2{background:var(--rosa);color:#fff}
+.barra{height:28px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
+#progresso{height:100%;width:10%;background:linear-gradient(90deg,#fff,#ffd6e6,#fff);background-size:200% 100%;animation:shine 2s linear infinite}
+@keyframes shine{to{background-position:200%}}
+.gifts{display:grid;gap:15px}
+.gift{background:#fff;color:#333;padding:20px;border-radius:20px;text-align:center;cursor:pointer}
+.modal,#fim,#loading{position:fixed;inset:0}
+.modal{display:none;background:rgba(0,0,0,.8);justify-content:center;align-items:center}
+.modal-box{background:#fff;color:#333;padding:25px;border-radius:25px;max-width:400px}
+#fim{display:none;background:#111;justify-content:center;align-items:center;flex-direction:column;text-align:center;z-index:9999}
+.heart{position:fixed;pointer-events:none;animation:subir 8s linear forwards}
+@keyframes subir{from{transform:translateY(100vh)}to{transform:translateY(-150px);opacity:0}}
+#loading{background:#ff6b9f;display:flex;justify-content:center;align-items:center;z-index:99999}
+.logo{font-size:90px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.2)}}
+@media(min-width:700px){.gifts{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div id="loading"><div class="logo">❤️</div></div>
+<audio id="musica" loop playsinline><source src="musica.mp3" type="audio/mpeg"></audio>
+
+<section class="hero">
+<img src="foto.jpg" class="foto">
+<h1>🥺 Samilly, Me Perdoa?</h1>
+<p class="subtitle">Criei este pequeno aplicativo para mostrar o quanto você é importante para mim ❤️</p><br>
+<button class="btn" onclick="document.getElementById('musica').play()">🎵 Iniciar Música</button>
+</section>
+
+<div class="card"><h2>💌 Carta</h2><p id="carta"></p></div>
+
+<div class="card"><h2>🏆 Nível de Reconquista</h2><div class="barra"><div id="progresso"></div></div></div>
+
+<div class="card"><h2>🎁 Escolha Seu Presente</h2>
+<div class="gifts">
+<div class="gift" onclick="abrir('🍫 Chocolate Supremo')">🍫 Chocolate Supremo</div>
+<div class="gift" onclick="abrir('🍕 Vale Pizza')">🍕 Vale Pizza</div>
+<div class="gift" onclick="abrir('👑 Dia da Rainha')">👑 Dia da Rainha</div>
+<div class="gift" onclick="abrir('🛍️ Vale Presente')">🛍️ Vale Presente</div>
+<div class="gift" onclick="abrir('💎 Perdão Premium Deluxe')">💎 Perdão Premium Deluxe</div>
+</div></div>
+
+<div class="card" style="text-align:center">
+<h2>❤️ Pergunta Final</h2><br>
+<button class="btn" onclick="aceitou()">Sim, eu te perdoo ❤️</button>
+</div>
+
+<div class="modal" id="modal"><div class="modal-box"><h2 id="titulo"></h2><br><button class="btn2" onclick="confirmar()">Quero esse ❤️</button></div></div>
+
+<div id="fim"><h1>🎉 MISSÃO CONCLUÍDA 🎉</h1><h2>Samilly me perdoou ❤️</h2></div>
+
+<script>
+const texto=`Samilly, eu reconheço meus erros. Você é muito importante para mim e este site é uma demonstração sincera de carinho. Espero que ele consiga arrancar pelo menos um sorriso seu. ❤️`;
+let i=0;
+(function escrever(){if(i<texto.length){carta.innerHTML+=texto.charAt(i++);setTimeout(escrever,35)}})();
+let progresso=10;
+function abrir(t){modal.style.display='flex';titulo.innerText=t}
+function confirmar(){modal.style.display='none';progresso=Math.min(100,progresso+18);document.getElementById('progresso').style.width=progresso+'%'}
+window.onclick=e=>{if(e.target===modal)modal.style.display='none'}
+setInterval(()=>{let h=document.createElement('div');h.className='heart';h.innerHTML='❤️';h.style.left=Math.random()*100+'vw';h.style.fontSize=(20+Math.random()*25)+'px';document.body.appendChild(h);setTimeout(()=>h.remove(),8000)},600);
+function aceitou(){fim.style.display='flex';for(let i=0;i<250;i++){let h=document.createElement('div');h.className='heart';h.innerHTML=['🎉','✨','💖','💕','🌸'][Math.floor(Math.random()*5)];h.style.left=Math.random()*100+'vw';document.body.appendChild(h)}}
+window.addEventListener('load',()=>setTimeout(()=>{loading.style.opacity='0';setTimeout(()=>loading.remove(),1000)},1500));
+</script>
+</body></html>
